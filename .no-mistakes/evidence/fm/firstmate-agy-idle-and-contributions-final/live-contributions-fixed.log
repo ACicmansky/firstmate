@@ -1,0 +1,20 @@
+ok - [fixed] A: plain arm registered contributions.check.sh (+trust)
+ok - [fixed] A: poll saved the merged observation
+ok - [fixed] A: startup (fm-bootstrap.sh arm --if-owned) unregistered contributions.check.sh and its trust
+ok - [fixed] D1: unreadable record armed unconditionally (fail closed)
+ok - [fixed] D2: startup surfaced the failed retirement: MISSING line printed
+ok - [fixed] D2: the unsafe symlinked check was left in place
+ok - [fixed] B: startup kept the check while a dated captain hold owns a final closure
+ok - [fixed] B: the kept check delivered the owed closed event to the hold
+ok - [fixed] E: restart retired the check (no hold yet)
+ok - [fixed] E: a late captain hold re-armed the contributions check (+trust)
+ok - [fixed] E: the late hold received its owed closed event
+ok - [fixed] E2: restart retired the check (default-off home)
+ok - [fixed] E2: without config/hold-pr-settle a captain hold leaves the check retired (default-off preserved)
+ok - [fixed] F: restart retired the check
+ok - [fixed] F: a plain hold over no owned contribution kept the check retired
+ok - [fixed] F: a late pr-policy re-armed the check (+trust)
+ok - [fixed] F: the kept check settled the declared policy
+ok - [fixed] F: the fresh hold was settled without a restart
+ok - [fixed] C: config/pr-health-monitor keeps the observer armed over a final home
+SUMMARY [fixed] failures=0

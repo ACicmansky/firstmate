@@ -1,0 +1,33 @@
+HOME="/tmp/fm-lab.0V7tq0/home" ~/.local/bin/agy --prompt-interactive "Add 12345 and 67890. Reply with exactly
+ the sum and nothing else" --model gemini-3.8-flash-low --effort low --dangerously-skip-permissions
+andrej@NB-Andrej:/tmp/fm-lab.0V7tq0/workspace$ HOME="/tmp/fm-lab.0V7tq0/home" ~/.local/bin/agy --prompt-inter
+active "Add 12345 and 67890. Reply with exactly the sum and nothing else" --model gemini-3.8-flash-low --effort low --da
+ngerously-skip-permissions
+
+      ▄▀▀▄        Antigravity CLI 1.6.4
+     ▀▀▀▀▀▀       andrej.cicmansky@gmail.com (Google AI Pro)
+    ▀▀▀▀▀▀▀▀      Gemini Helium (XHigh)
+   ▄▀▀    ▀▀▄     /tmp/fm-lab.0V7tq0/workspace
+  ▄▀▀      ▀▀▄
+
+────────────────────────────────────────────────────────────
+> Add 12345 and 67890. Reply with exactly the sum and nothing else
+⡿ Generating...
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+> Auto mode: edits & safe commands auto-approved (shift+tab to cycle)
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+esc to cancel                                                                               auto · Gemini Helium · xhigh
+later row 1
+later row 2
+later row 3
+later row 4
+later row 5
+later row 6
+later row 7
+later row 8
+later row 9
+later row 10
+later row 11
+later row 12
+later row 13
+later row 14

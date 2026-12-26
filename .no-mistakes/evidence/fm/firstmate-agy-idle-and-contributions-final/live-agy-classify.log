@@ -1,0 +1,7 @@
+ok - real agy turn in flight: fm_busy_classify -> busy agy-regex (pane saved)
+ok - real agy composer settled: fm_busy_classify -> idle agy-regex (pane saved)
+ok - the real agy worker answered its prompt
+ok - settled live pane does not match the busy signature
+ok - a mid-line '? for shortcuts' does not read idle
+ok - a scrolled-out pinned row classifies unknown agy-regex
+SUMMARY agy-live failures=0

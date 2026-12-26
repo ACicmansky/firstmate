@@ -1,0 +1,21 @@
+HOME="/tmp/fm-lab.0V7tq0/home" ~/.local/bin/agy --prompt-interactive "Add 12345 and 67890. Reply with exactly
+ the sum and nothing else" --model gemini-3.8-flash-low --effort low --dangerously-skip-permissions
+andrej@NB-Andrej:/tmp/fm-lab.0V7tq0/workspace$ HOME="/tmp/fm-lab.0V7tq0/home" ~/.local/bin/agy --prompt-inter
+active "Add 12345 and 67890. Reply with exactly the sum and nothing else" --model gemini-3.8-flash-low --effort low --da
+ngerously-skip-permissions
+
+      ▄▀▀▄        Antigravity CLI 1.6.4
+     ▀▀▀▀▀▀       andrej.cicmansky@gmail.com (Google AI Pro)
+    ▀▀▀▀▀▀▀▀      Gemini Helium (XHigh)
+   ▄▀▀    ▀▀▄     /tmp/fm-lab.0V7tq0/workspace
+  ▄▀▀      ▀▀▄
+
+────────────────────────────────────────────────────────────
+> Add 12345 and 67890. Reply with exactly the sum and nothing else
+
+  80235
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+> Auto mode: edits & safe commands auto-approved (shift+tab to cycle)
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+? for shortcuts                                                                             auto · Gemini Helium · xhigh
