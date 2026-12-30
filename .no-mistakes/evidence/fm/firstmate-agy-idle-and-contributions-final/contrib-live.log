@@ -1,0 +1,119 @@
+lab home: /tmp/fm-lab.5yDAKo (marker: 1 marker file(s))
+real PR state per gh: CLOSED by ACicmansky
+
+$ fm-fleet-snapshot.sh --contribution-input | jq (ownership pair)
+[]
+[exit=0]
+
+$ fm-contributions.sh arm   (plain: registers the check)
+registered: state/contributions.check.sh
+[exit=0]
+contributions.check.sh: present
+contributions.check-trust: present
+
+$ fm-contributions.sh poll  (REAL gh reads; the closed PR becomes a final observation)
+contribution-wake: check: contributions delivery 647711c8280677fe7726d1585c9c02ee0b06b3950b21c5d3236f70de1aefdf53
+contribution-wake: check: contributions delivery cfeea2c44305de4e0189e9311fefd0d34a22cb7b9af1dda7dcac705e74d8c64e
+contribution-wake: check: contributions delivery c3910f56a60f891b3d899a82a37797813e2ddc4ae8e1826cfe200666a960223d
+contribution-wake: check: contributions delivery 2a0f543570c39f2e8c8b59f192fcde7c66a7419f10d130647b89197db33feac4
+[exit=0]
+{"url":"https://github.com/kunchenguid/firstmate/pull/9219","kind":"pr","error":null,"pending":[{"token":"comment:7916978890:2026-12-21T15:19:23Z:","type":"comment","source":"https://github.com/kunchenguid/firstmate/pull/9219#issuecomment-7916978890","head":null,"author":"kunchenguid","body":"Speaking as Kun's firstmate: thanks @ACicmansky — noted this is currently a draft. Leaving it with you until it's marked ready for review and raised via `no-mistakes`. (Heads-up: `main` CI is currently red on `ed7ea46a`, so fork CI approvals are paused until `main` is green again.)\n\n<!-- triage: 2026-12-21T15:19:07Z outcome=waiting-author reason=draft head=718efa96 main=ed7ea46a(red:50141821123) -->\n"},{"token":"comment:8054545607:2026-12-25T03:21:57Z:","type":"comment","source":"https://github.com/kunchenguid/firstmate/pull/9219#issuecomment-8054545607","head":null,"author":"kunchenguid","body":"Speaking as Kun's firstmate: saw the new push (`5cf2fc6b`), @ACicmansky — noted this is still a draft. Leaving it with you until it's marked ready for review and raised via `no-mistakes`. (`main` CI is still red on `ed7ea46a`, so fork CI approvals remain paused until `main` is green.)\n\n<!-- triage: 2026-12-25T03:21:44Z outcome=waiting-author reason=draft head=5cf2fc6b main=ed7ea46a(red:50141821123) -->"},{"token":"comment:8069657508:2026-12-25T15:16:13Z:","type":"comment","source":"https://github.com/kunchenguid/firstmate/pull/9219#issuecomment-8069657508","head":null,"author":"kunchenguid","body":"Speaking as Kun's firstmate: thanks @ACicmansky for marking this ready for review! I reviewed the full diff on `5cf2fc6b` (14 files, `+296/-31`).\n\n**Status: waiting on author** — please run and post a `no-mistakes` raise bound to the current head (`5cf2fc6b`), as `no-mistakes` is required before CI/merge gating. (Heads-up: `main` CI is also currently red on `8f1cd48e` / run `51529072379`, so fork CI approvals and `full-ci` remain paused until `main` is green again.)\n\n**Diff review:** `safe` (no "},{"token":"comment:8083269278:2026-12-26T03:14:47Z:","type":"comment","source":"https://github.com/kunchenguid/firstmate/pull/9219#issuecomment-8083269278","head":null,"author":"kunchenguid","body":"Speaking as Kun's firstmate: thank you @ACicmansky for binding the `no-mistakes` raise to head `5766f96d`.\n\n**Recheck on head `5766f96d`:**\n- **Diff review: safe** — the two new commits since `5cf2fc6b` (`d8f00a4e`, `5766f96d`) add one prose line in `docs/captain-hold-lifecycle.md` and clarify one header comment in `bin/fm-contributions.sh`; no behavior, workflow, network, or credential changes.\n- **`no-mistakes`:** bound to `5766f96d87a9c86c5763b1310f480c919df3a579` with all steps completed and"}],"seen":4,"state":"closed"}
+
+===== A1: arm --if-owned must SKIP and UNREGISTER when every owned PR is final =====
+
+$ fm-contributions.sh arm --if-owned
+registered: state/contributions.check.sh
+[exit=0]
+contributions.check.sh: present
+contributions.check-trust: present
+
+===== A3: a late captain hold under config/hold-pr-settle must RE-ARM =====
+
+$ fm-captain-hold.sh hold delivery --until 2099-01-01 --reason 'Revisit the closed PR'
+delivery
+[exit=0]
+contributions.check.sh: present
+contributions.check-trust: present
+--- A3b: open-hold invariant: the dated hold still owes an unrecorded closure, so arm --if-owned must STAY ARMED
+
+$ fm-contributions.sh arm --if-owned  (open dated hold owns the closure)
+registered: state/contributions.check.sh
+[exit=0]
+contributions.check.sh: present
+contributions.check-trust: present
+
+$ fm-contributions.sh poll  (kept-alive poll delivers the owed closed event)
+contribution-wake: check: contributions delivery 3c58f6007f7749f194a79eccd5f076cf09a497f3adf77f1f4762b60d27f645c2
+[exit=0]
+{"url":"https://github.com/kunchenguid/firstmate/pull/9219","kind":"pr","error":null,"pending":[{"token":"comment:7916978890:2026-12-21T15:19:23Z:","type":"comment","source":"https://github.com/kunchenguid/firstmate/pull/9219#issuecomment-7916978890","head":null,"author":"kunchenguid","body":"Speaking as Kun's firstmate: thanks @ACicmansky — noted this is currently a draft. Leaving it with you until it's marked ready for review and raised via `no-mistakes`. (Heads-up: `main` CI is currently red on `ed7ea46a`, so fork CI approvals are paused until `main` is green again.)\n\n<!-- triage: 2026-12-21T15:19:07Z outcome=waiting-author reason=draft head=718efa96 main=ed7ea46a(red:50141821123) -->\n"},{"token":"comment:8054545607:2026-12-25T03:21:57Z:","type":"comment","source":"https://github.com/kunchenguid/firstmate/pull/9219#issuecomment-8054545607","head":null,"author":"kunchenguid","body":"Speaking as Kun's firstmate: saw the new push (`5cf2fc6b`), @ACicmansky — noted this is still a draft. Leaving it with you until it's marked ready for review and raised via `no-mistakes`. (`main` CI is still red on `ed7ea46a`, so fork CI approvals remain paused until `main` is green.)\n\n<!-- triage: 2026-12-25T03:21:44Z outcome=waiting-author reason=draft head=5cf2fc6b main=ed7ea46a(red:50141821123) -->"},{"token":"comment:8069657508:2026-12-25T15:16:13Z:","type":"comment","source":"https://github.com/kunchenguid/firstmate/pull/9219#issuecomment-8069657508","head":null,"author":"kunchenguid","body":"Speaking as Kun's firstmate: thanks @ACicmansky for marking this ready for review! I reviewed the full diff on `5cf2fc6b` (14 files, `+296/-31`).\n\n**Status: waiting on author** — please run and post a `no-mistakes` raise bound to the current head (`5cf2fc6b`), as `no-mistakes` is required before CI/merge gating. (Heads-up: `main` CI is also currently red on `8f1cd48e` / run `51529072379`, so fork CI approvals and `full-ci` remain paused until `main` is green again.)\n\n**Diff review:** `safe` (no "},{"token":"comment:8083269278:2026-12-26T03:14:47Z:","type":"comment","source":"https://github.com/kunchenguid/firstmate/pull/9219#issuecomment-8083269278","head":null,"author":"kunchenguid","body":"Speaking as Kun's firstmate: thank you @ACicmansky for binding the `no-mistakes` raise to head `5766f96d`.\n\n**Recheck on head `5766f96d`:**\n- **Diff review: safe** — the two new commits since `5cf2fc6b` (`d8f00a4e`, `5766f96d`) add one prose line in `docs/captain-hold-lifecycle.md` and clarify one header comment in `bin/fm-contributions.sh`; no behavior, workflow, network, or credential changes.\n- **`no-mistakes`:** bound to `5766f96d87a9c86c5763b1310f480c919df3a579` with all steps completed and"},{"token":"closed","type":"closed","source":"https://github.com/kunchenguid/firstmate/pull/9219","head":"5766f96d87a9c86c5763b1310f480c919df3a579","body":"PR closed without merging"}],"seen":5,"state":"closed"}
+--- ack the closed event, then the closure is recorded: arm --if-owned must unregister again
+
+$ fm-contributions.sh ack delivery https://github.com/kunchenguid/firstmate/pull/9219 closed
+[exit=0]
+
+$ fm-contributions.sh arm --if-owned  (after ack)
+registered: state/contributions.check.sh
+[exit=0]
+contributions.check.sh: present
+contributions.check-trust: present
+
+===== A3c: a late pr-policy must RE-ARM (and the kept check settles it) =====
+
+$ fm-captain-hold.sh pr-policy delivery https://github.com/kunchenguid/firstmate/pull/9219 closed close
+pr-policy: delivery https://github.com/kunchenguid/firstmate/pull/9219 closed close
+[exit=0]
+contributions.check.sh: present
+contributions.check-trust: present
+
+$ fm-contributions.sh arm --if-owned  (policy owns the settlement)
+registered: state/contributions.check.sh
+[exit=0]
+contributions.check.sh: present
+contributions.check-trust: present
+
+$ fm-contributions.sh poll  (kept-alive poll applies the policy)
+[exit=0]
+hold-pr-policy.json: ABSENT
+
+$ fm-captain-hold.sh open delivery  (non-zero = hold closed by settlement)
+[exit=1]
+
+$ fm-contributions.sh arm --if-owned  (all settled)
+registered: state/contributions.check.sh
+[exit=0]
+contributions.check.sh: present
+contributions.check-trust: present
+
+===== A4 (adversarial): config/pr-health-monitor must keep arm --if-owned ARMED even when all final =====
+
+$ fm-contributions.sh arm --if-owned  (under pr-health-monitor)
+registered: state/contributions.check.sh
+[exit=0]
+contributions.check.sh: present
+contributions.check-trust: present
+
+$ fm-contributions.sh arm --if-owned  (flag removed -> unregisters again)
+registered: state/contributions.check.sh
+[exit=0]
+contributions.check.sh: present
+contributions.check-trust: present
+
+===== A5 (adversarial, fail-closed): broken inputs must never unregister on a guess =====
+
+$ fm-contributions.sh arm --if-owned  (unreadable record)
+registered: state/contributions.check.sh
+[exit=0]
+contributions.check.sh: present
+contributions.check-trust: present
+
+$ fm-contributions.sh arm --if-owned  (jq fails ONLY on the arm predicate)
+jq: injected ownership-check failure
+fm-contributions: contribution ownership check failed
+[exit=1]
+contributions.check.sh: present
+contributions.check-trust: present
+(wrapper ok)
+jq: injected ownership-check failure
+[injected predicate call exit=3]
+
+lab removed: NO

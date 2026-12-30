@@ -1,0 +1,126 @@
+lab home: /tmp/fm-lab.o4XVfg   (gate env: NO_MISTAKES_GATE=1)
+
+$ ownership pair the lab publishes (backlog row -> structured record with link)
+[]
+[exit=0]
+
+$ fm-contributions.sh arm   (plain)
+registered: state/contributions.check.sh
+[exit=0]
+
+$ fm-contributions.sh poll  (REAL gh reads)
+contribution-wake: check: contributions delivery 647711c8280677fe7726d1585c9c02ee0b06b3950b21c5d3236f70de1aefdf53
+contribution-wake: check: contributions delivery cfeea2c44305de4e0189e9311fefd0d34a22cb7b9af1dda7dcac705e74d8c64e
+contribution-wake: check: contributions delivery c3910f56a60f891b3d899a82a37797813e2ddc4ae8e1826cfe200666a960223d
+contribution-wake: check: contributions delivery 2a0f543570c39f2e8c8b59f192fcde7c66a7419f10d130647b89197db33feac4
+[exit=0]
+{"state":"closed","error":null,"pending":["comment:7916978890:2026-12-21T15:19:23Z:","comment:8054545607:2026-12-25T03:21:57Z:","comment:8069657508:2026-12-25T15:16:13Z:","comment:8083269278:2026-12-26T03:14:47Z:"],"seen_n":4}
+--- captain triage: ack every pending maintainer comment through the product CLI
+   acked comment:7916978890:2026-12-21T15:19:23Z:
+   acked comment:8054545607:2026-12-25T03:21:57Z:
+   acked comment:8069657508:2026-12-25T15:16:13Z:
+   acked comment:8083269278:2026-12-26T03:14:47Z:
+
+$ fm-contributions.sh poll  (REAL re-read: the acked comments stay acknowledged)
+[exit=0]
+{"state":"closed","error":null,"pending":[],"seen_n":4}
+
+===== A1: every owned PR final and nothing owed -> arm --if-owned must SKIP + UNREGISTER =====
+
+$ fm-contributions.sh arm --if-owned
+[exit=0]
+   -> contributions.check.sh: ABSENT
+   -> contributions.check-trust: ABSENT
+
+$ fm-contributions.sh arm --if-owned  (idempotent second start)
+[exit=0]
+   -> contributions.check.sh: ABSENT
+   -> contributions.check-trust: ABSENT
+
+===== A3: late captain hold under config/hold-pr-settle -> RE-ARM, owed closure delivered, then retire =====
+
+$ fm-captain-hold.sh hold delivery --until 2099-01-01 --reason 'Revisit the closed PR'
+delivery
+[exit=0]
+   -> contributions.check.sh: PRESENT
+   -> contributions.check-trust: PRESENT
+
+$ fm-contributions.sh arm --if-owned  (open dated hold still owes the unrecorded closure -> STAYS ARMED)
+registered: state/contributions.check.sh
+[exit=0]
+   -> contributions.check.sh: PRESENT
+   -> contributions.check-trust: PRESENT
+
+$ fm-contributions.sh poll  (kept-alive poll delivers the owed closed event)
+contribution-wake: check: contributions delivery 3c58f6007f7749f194a79eccd5f076cf09a497f3adf77f1f4762b60d27f645c2
+[exit=0]
+{"state":"closed","error":null,"pending":["closed"],"seen_n":5}
+
+$ fm-contributions.sh ack delivery $PR closed
+[exit=0]
+
+$ fm-contributions.sh arm --if-owned  (closure delivered + acked, no policy -> nothing owed -> UNREGISTER)
+[exit=0]
+   -> contributions.check.sh: ABSENT
+   -> contributions.check-trust: ABSENT
+
+===== A3c: late pr-policy -> RE-ARM, kept check settles it, then retire =====
+
+$ fm-captain-hold.sh pr-policy delivery $PR closed close
+pr-policy: delivery https://github.com/kunchenguid/firstmate/pull/9219 closed close
+[exit=0]
+   -> contributions.check.sh: PRESENT
+   -> contributions.check-trust: PRESENT
+
+$ fm-contributions.sh arm --if-owned  (policy owns the settlement -> STAYS ARMED)
+registered: state/contributions.check.sh
+[exit=0]
+   -> contributions.check.sh: PRESENT
+   -> contributions.check-trust: PRESENT
+
+$ fm-contributions.sh poll  (kept-alive poll applies the policy)
+[exit=0]
+   -> hold-pr-policy.json: ABSENT
+
+$ fm-captain-hold.sh open delivery   (non-zero = the hold was closed by settlement)
+[exit=1]
+
+$ fm-contributions.sh arm --if-owned  (policy settled -> UNREGISTER)
+[exit=0]
+   -> contributions.check.sh: ABSENT
+   -> contributions.check-trust: ABSENT
+
+===== A4 (adversarial): config/pr-health-monitor arms unconditionally =====
+
+$ fm-contributions.sh arm --if-owned  (under pr-health-monitor -> ARMED)
+registered: state/contributions.check.sh
+[exit=0]
+   -> contributions.check.sh: PRESENT
+   -> contributions.check-trust: PRESENT
+
+$ fm-contributions.sh arm --if-owned  (flag removed -> UNREGISTER)
+[exit=0]
+   -> contributions.check.sh: ABSENT
+   -> contributions.check-trust: ABSENT
+
+===== A5 (adversarial, fail-closed) on a record that WOULD retire =====
+
+$ fm-contributions.sh arm --if-owned  (unreadable record -> never unregister on a guess -> ARMED, exit 0)
+registered: state/contributions.check.sh
+[exit=0]
+   -> contributions.check.sh: PRESENT
+   -> contributions.check-trust: PRESENT
+
+$ fm-contributions.sh arm --if-owned  (jq fails on the ownership predicate -> FAIL CLOSED)
+jq: injected ownership-check failure
+fm-contributions: contribution ownership check failed
+[exit=1]
+   -> contributions.check.sh: PRESENT
+   -> contributions.check-trust: PRESENT
+
+$ fm-contributions.sh arm --if-owned  (tool restored -> retires again, proving the fixture would have unregistered)
+[exit=0]
+   -> contributions.check.sh: ABSENT
+   -> contributions.check-trust: ABSENT
+
+lab removed on exit via trap

@@ -1,0 +1,6 @@
+$ FM_HOME=$LAB bin/fm-fleet-snapshot.sh --contribution-input | jq '.backlog.records[] | {id,structured,links,hold_bucket}'
+{"id":"delivery","structured":true,"links":["https://github.com/kunchenguid/firstmate/pull/9219"],"hold_bucket":null}
+exit=0
+$ FM_HOME=$LAB touch config/hold-pr-settle; fm-captain-hold.sh hold delivery --until 2099-01-01 --reason x
+delivery
+{"id":"delivery","structured":true,"links":["https://github.com/kunchenguid/firstmate/pull/9219"],"hold_bucket":"dated","hold_kind":"captain"}
